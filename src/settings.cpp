@@ -301,7 +301,7 @@ CCGame* Settings::GetCurSettingsGame() const
     g->mPegCnt = mPegCnt;
     g->mDoubles = int(mDoubles);
     g->mGameMode = mGameMode;
-    g->mTime = QDateTime::currentDateTime().toTime_t();
+    g->mTime = QDateTime::currentDateTime().toSecsSinceEpoch();
 
     return g;
 }

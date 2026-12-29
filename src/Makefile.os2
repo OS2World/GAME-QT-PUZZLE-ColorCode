@@ -1,0 +1,194 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = $(EXTRAINC) -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG \
+           -I. -I$(QT)/include -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+           
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+OBJS = about.obj colorcode.obj colorpeg.obj main.obj msg.obj pegrow.obj rowhint.obj ccsolver.obj background.obj solutionrow.obj graphicsbtn.obj settings.obj prefdialog.obj pegfactory.obj gamenodisplay.obj timedisplay.obj timedisplaybg.obj highscore.obj ccgame.obj buttonscell.obj buttondelegate.obj cellbtn.obj gametimer.obj savedgamesmodel.obj prevgamesmodel.obj highscoresmodel.obj gametableview.obj gametablesdialog.obj gameslistmodel.obj moc_about.obj moc_colorcode.obj moc_colorpeg.obj moc_pegrow.obj moc_rowhint.obj moc_ccsolver.obj moc_background.obj moc_graphicsbtn.obj moc_settings.obj moc_prefdialog.obj moc_pegfactory.obj moc_gamenodisplay.obj moc_timedisplay.obj moc_buttonscell.obj moc_buttondelegate.obj moc_cellbtn.obj moc_gametimer.obj moc_savedgamesmodel.obj moc_prevgamesmodel.obj moc_highscoresmodel.obj moc_gametableview.obj moc_gametablesdialog.obj moc_gameslistmodel.obj qrc_resource.obj
+
+colorcode.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+.PHONY: qm
+qm:
+	$(QT)/bin/lrelease.exe -silent trans_de.ts -qm trans_de.qm
+	$(QT)/bin/lrelease.exe -silent trans_en.ts -qm trans_en.qm
+	$(QT)/bin/lrelease.exe -silent trans_cs.ts -qm trans_cs.qm
+	$(QT)/bin/lrelease.exe -silent trans_fr.ts -qm trans_fr.qm
+	$(QT)/bin/lrelease.exe -silent trans_hu.ts -qm trans_hu.qm
+	$(QT)/bin/lrelease.exe -silent trans_es.ts -qm trans_es.qm
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+about.obj: about.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ about.cpp
+
+colorcode.obj: colorcode.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ colorcode.cpp
+
+colorpeg.obj: colorpeg.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ colorpeg.cpp
+
+main.obj: main.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ main.cpp
+
+msg.obj: msg.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ msg.cpp
+
+pegrow.obj: pegrow.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ pegrow.cpp
+
+rowhint.obj: rowhint.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ rowhint.cpp
+
+ccsolver.obj: ccsolver.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ ccsolver.cpp
+
+background.obj: background.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ background.cpp
+
+solutionrow.obj: solutionrow.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ solutionrow.cpp
+
+graphicsbtn.obj: graphicsbtn.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ graphicsbtn.cpp
+
+settings.obj: settings.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ settings.cpp
+
+prefdialog.obj: prefdialog.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ prefdialog.cpp
+
+pegfactory.obj: pegfactory.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ pegfactory.cpp
+
+gamenodisplay.obj: gamenodisplay.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ gamenodisplay.cpp
+
+timedisplay.obj: timedisplay.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ timedisplay.cpp
+
+timedisplaybg.obj: timedisplaybg.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ timedisplaybg.cpp
+
+highscore.obj: highscore.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ highscore.cpp
+
+ccgame.obj: ccgame.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ ccgame.cpp
+
+buttonscell.obj: buttonscell.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ buttonscell.cpp
+
+buttondelegate.obj: buttondelegate.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ buttondelegate.cpp
+
+cellbtn.obj: cellbtn.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ cellbtn.cpp
+
+gametimer.obj: gametimer.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ gametimer.cpp
+
+savedgamesmodel.obj: savedgamesmodel.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ savedgamesmodel.cpp
+
+prevgamesmodel.obj: prevgamesmodel.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ prevgamesmodel.cpp
+
+highscoresmodel.obj: highscoresmodel.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ highscoresmodel.cpp
+
+gametableview.obj: gametableview.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ gametableview.cpp
+
+gametablesdialog.obj: gametablesdialog.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ gametablesdialog.cpp
+
+gameslistmodel.obj: gameslistmodel.cpp ui_about.h ui_prefdialog.h ui_gametablesdialog.h
+	g++ $(CXXFLAGS) -c -o $@ gameslistmodel.cpp
+
+moc_about.cpp: about.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_colorcode.cpp: colorcode.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_colorpeg.cpp: colorpeg.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_pegrow.cpp: pegrow.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_rowhint.cpp: rowhint.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_ccsolver.cpp: ccsolver.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_background.cpp: background.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_graphicsbtn.cpp: graphicsbtn.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_settings.cpp: settings.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_prefdialog.cpp: prefdialog.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_pegfactory.cpp: pegfactory.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gamenodisplay.cpp: gamenodisplay.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_timedisplay.cpp: timedisplay.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_buttonscell.cpp: buttonscell.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_buttondelegate.cpp: buttondelegate.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_cellbtn.cpp: cellbtn.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gametimer.cpp: gametimer.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_savedgamesmodel.cpp: savedgamesmodel.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_prevgamesmodel.cpp: prevgamesmodel.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_highscoresmodel.cpp: highscoresmodel.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gametableview.cpp: gametableview.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gametablesdialog.cpp: gametablesdialog.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gameslistmodel.cpp: gameslistmodel.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+ui_about.h: about.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_prefdialog.h: prefdialog.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_gametablesdialog.h: gametablesdialog.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+qrc_resource.cpp: resource.qrc qm
+	$(QT)/bin/rcc.exe -name resource resource.qrc -o $@

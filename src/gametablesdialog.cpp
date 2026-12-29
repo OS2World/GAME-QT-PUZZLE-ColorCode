@@ -351,7 +351,7 @@ void GameTablesDialog::InsertSavedGameSlot(CCGame* g)
 {
     CCGame game = *g;
     game.Anonymize();
-    game.mTime = QDateTime::currentDateTime().toTime_t();
+    game.mTime = QDateTime::currentDateTime().toSecsSinceEpoch();
     GetSavedGamesModel()->InsertRow(game);
 }
 

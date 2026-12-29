@@ -16,6 +16,7 @@
  * along with ColorCode. If not, see <http://www.gnu.org/licenses/>.
 */
 
+#include "os2keys.h"
 #include <iostream>
 #include <QApplication>
 #include <QLibraryInfo>
@@ -70,6 +71,7 @@ int main(int argc, char* argv[])
     }
 
     QApplication app(argc, argv);
+    new Os2Keys(&app);
 
     QTranslator qtTranslator;
     if (lang == "")

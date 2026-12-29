@@ -16,6 +16,7 @@
  * along with ColorCode. If not, see <http://www.gnu.org/licenses/>.
 */
 
+#include <QRegularExpression>
 #include "ccgame.h"
 #include "settings.h"
 
@@ -123,7 +124,7 @@ QString CCGame::GetCCUserName() const
 
 void CCGame::SetUserName(QString unm)
 {
-    QRegExp rx("[^\\S ]+");
+    QRegularExpression rx("[^\\S ]+");
     unm.replace(rx, "");
     unm = unm.trimmed();
     unm.truncate(Settings::MAX_LENGTH_USERNAME);
@@ -143,17 +144,17 @@ int CCGame::GetScore() const
 
 QString CCGame::GetDatePartStr() const
 {
-    return QDateTime::fromTime_t(mTime).date().toString(Qt::ISODate);
+    return QDateTime::fromSecsSinceEpoch(mTime).date().toString(Qt::ISODate);
 }
 
 QString CCGame::GetTimePartStr() const
 {
-    return QDateTime::fromTime_t(mTime).time().toString(Qt::ISODate);
+    return QDateTime::fromSecsSinceEpoch(mTime).time().toString(Qt::ISODate);
 }
 
 QString CCGame::GetDateTimeStr() const
 {
-    return QDateTime::fromTime_t(mTime).toString(Qt::TextDate);
+    return QDateTime::fromSecsSinceEpoch(mTime).toString(Qt::TextDate);
 }
 
 QString CCGame::GetCmbStr() const

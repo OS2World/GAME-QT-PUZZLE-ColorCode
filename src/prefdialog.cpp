@@ -281,14 +281,14 @@ void PrefDialog::CustomRowHColorChangedSlot(int state)
 
 QColor PrefDialog::Desaturate(QColor c)
 {
-    qreal h;
-    qreal s;
-    qreal v;
-    qreal a;
+    float h;
+    float s;
+    float v;
+    float a;
     c.getHsvF(&h, &s, &v, &a);
 
-    v = qMin((0.8 + v * 0.2), 1.0);
-    c.setHsvF(h, (s * 0.2), v, 1.0);
+    v = qMin(0.8f + v * 0.2f, 1.0f);
+    c.setHsvF(h, s * 0.2f, v, 1.0f);
     return c;
 }
 

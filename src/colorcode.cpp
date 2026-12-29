@@ -2041,7 +2041,7 @@ void ColorCode::NewGame()
         }
 
         mGameInput->mDuration = 0;
-        mGameInput->mTime = QDateTime::currentDateTime().toTime_t();
+        mGameInput->mTime = QDateTime::currentDateTime().toSecsSinceEpoch();
 
         if (mGameInput->mGameNo == 0)
         {
